@@ -1,0 +1,29 @@
+[project]
+name = "00-paper-plots"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "iminuit>=2.32.0",
+    "ipykernel>=7.2.0",
+    "matplotlib>=3.10.8",
+    "nbconvert>=7.17.1",
+    "numpy>=2.4.4",
+    "papermill>=2.7.0",
+    "scipy>=1.17.1",
+    "snakemake>=9.19.0",
+    "statistic",
+    "torch",
+]
+
+[tool.uv.sources]
+statistic = { git = "https://github.com/daknuett/statistics" }
+torch = [
+  { index = "pytorch-cu130", marker = "sys_platform == 'linux'" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
