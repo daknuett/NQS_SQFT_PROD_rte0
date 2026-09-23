@@ -7,7 +7,7 @@ resolution-markers = [
 ]
 
 [[package]]
-name = "00-paper-plots"
+name = "01-b-rte-gt"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [

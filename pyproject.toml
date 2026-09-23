@@ -1,5 +1,5 @@
 [project]
-name = "00-paper-plots"
+name = "01-b-rte-gt"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
