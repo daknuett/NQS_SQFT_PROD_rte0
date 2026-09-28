@@ -98,7 +98,7 @@ integrator = SSPRK3()
 store = SimpleNamespace()
 model_log = []
 gt  = np.zeros(steps, dtype=complex)
-mfe = np.zeros((steps, 2))
+mfe = np.zeros((steps, 4))
 
 tl = TimingLogger("RTE"); tl.start()
 for i in range(steps):
@@ -131,6 +131,8 @@ for i in range(steps):
                      / (torch.sum(torch.abs(ELI)) + torch.sum(torch.abs(ELR))) ** 2).item()
         mfe[i, 1] = ((torch.sum(torch.abs(rR) ** 2) + torch.sum(torch.abs(rI) ** 2))
                      / state_norm(sample_space, model, rw).real).item()
+        mfe[i, 2] = (torch.sum(torch.abs(rR) ** 2 ) + torch.sum(torch.abs(rI) ** 2)).item()
+        mfe[i, 3] = ((torch.sum(torch.abs(ELI) ** 2) + torch.sum(torch.abs(ELR) ** 2))).item()
 
     for pp, pdn in zip(model.parameters(), reshape_params(yd, model)):
         pp.data = pdn; pp.grad = None

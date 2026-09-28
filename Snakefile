@@ -110,6 +110,7 @@ rule plot_gt_with_errors:
         RTE + "/gt_offline/gt_" + STAMP + ".npz",
     output:
         PLOTS + "/gtwitherror_" + STAMP + ".pdf",
+        PLOTS + "/gterror_" + STAMP + ".pdf",
     params:
         mplstyle = MPLSTYLE,
     notebook:
